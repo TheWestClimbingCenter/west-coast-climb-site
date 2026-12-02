@@ -91,11 +91,17 @@ export function ContactFooter() {
 
           </div>
 
-          <div className="relative isolate min-h-[360px] overflow-hidden rounded-2xl border border-primary/15 bg-navy lg:min-h-full">
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=39.3637271583804,-9.375506532930842"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Open The West Climbing Center on Google Maps"
+            className="group relative isolate block min-h-[360px] overflow-hidden rounded-2xl border border-primary/15 bg-navy lg:min-h-full cursor-pointer"
+          >
             <iframe
               title="The West Climbing Center map"
-              src="https://www.google.com/maps?q=Rua+da+Alfandega+Peniche+Portugal&output=embed"
-              className="h-full min-h-[360px] w-full"
+              src="https://www.google.com/maps?q=39.3637271583804,-9.375506532930842&z=17&output=embed"
+              className="pointer-events-none h-full min-h-[360px] w-full"
               style={{
                 filter: "grayscale(1) invert(0.85) sepia(0.18) saturate(0.6) hue-rotate(165deg) brightness(0.75) contrast(1.1)",
               }}
@@ -117,11 +123,15 @@ export function ContactFooter() {
             <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
               <span className="absolute inset-0 rounded-full bg-primary/20 motion-safe:animate-ping" />
               <span className="absolute -inset-3 rounded-full border border-primary/20" />
-              <span className="relative flex h-11 w-11 items-center justify-center rounded-full border border-primary/40 bg-navy/90 text-primary shadow-glow backdrop-blur-sm">
+              <span className="relative flex h-11 w-11 items-center justify-center rounded-full border border-primary/40 bg-navy/90 text-primary shadow-glow backdrop-blur-sm group-hover:scale-110 transition-transform">
                 <MapPin className="h-5 w-5" strokeWidth={2.25} />
               </span>
             </div>
-          </div>
+            <div className="absolute bottom-3 right-3 rounded-full bg-navy/80 px-3 py-1.5 text-xs text-white/90 border border-white/15 backdrop-blur-sm group-hover:border-primary group-hover:text-primary transition-colors flex items-center gap-1.5 shadow-lg">
+              <span>Google Maps</span>
+              <span aria-hidden="true">↗</span>
+            </div>
+          </a>
         </div>
       </div>
 
