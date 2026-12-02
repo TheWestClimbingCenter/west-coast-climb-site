@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://west-coast-climb-site.lovable.app/sitemap.xml
+Sitemap: https://www.thewestclimbing.com/sitemap.xml

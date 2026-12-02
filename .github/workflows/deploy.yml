@@ -45,7 +45,7 @@ jobs:
           echo "LOVABLE ASSET FIX"
           echo "========================================"
 
-          mkdir -p ./.output/public/assets
+          mkdir -p ./dist/client/assets
 
           python3 <<'PY'
           import re
@@ -53,7 +53,7 @@ jobs:
           from pathlib import Path
           from urllib.parse import urlparse
 
-          public_dir = Path("./.output/public")
+          public_dir = Path("./dist/client")
           assets_dir = public_dir / "assets"
 
           # Search all generated JS/CSS/HTML files.
@@ -82,7 +82,7 @@ jobs:
                   full_url = full_url.rstrip('.,;:)]}')
 
                   if full_url.startswith("/"):
-                      full_url = "https://west-coast-climb-site.lovable.app" + full_url
+                      full_url = "https://westclimbingcenter.lovable.app" + full_url
 
                   parsed = urlparse(full_url)
                   path = parsed.path
@@ -176,14 +176,14 @@ jobs:
           echo "LOCAL ASSETS"
           echo "========================================"
 
-          find ./.output/public/assets -type f | sort
+          find ./dist/client/assets -type f | sort
 
           echo ""
           echo "========================================"
           echo "IMAGE COUNT"
           echo "========================================"
 
-          find ./.output/public/assets -type f \
+          find ./dist/client/assets -type f \
             \( -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.png" -o -iname "*.webp" -o -iname "*.gif" -o -iname "*.svg" \) \
             | wc -l
 
@@ -193,7 +193,7 @@ jobs:
           echo "CHECKING FOR REMAINING LOVABLE ASSETS"
           echo "========================================"
 
-          if grep -RniE '/__l5e/assets-v1/' ./.output/public \
+          if grep -RniE '/__l5e/assets-v1/' ./dist/client \
             --include="*.js" \
             --include="*.css" \
             --include="*.html"; then
@@ -215,17 +215,17 @@ jobs:
           echo "VERIFYING IMAGE FILES"
           echo "========================================"
 
-          find ./.output/public/assets -type f \
+          find ./dist/client/assets -type f \
             \( -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.png" -o -iname "*.webp" -o -iname "*.gif" -o -iname "*.svg" \) \
             -print
 
           echo ""
           echo "File sizes:"
-          du -ah ./.output/public/assets | sort -h
+          du -ah ./dist/client/assets | sort -h
 
       - name: SPA fallback for GitHub Pages
         run: |
-          cp ./.output/public/index.html ./.output/public/404.html
+          cp ./dist/client/index.html ./dist/client/404.html
 
       - name: Setup Pages
         uses: actions/configure-pages@v4
@@ -233,7 +233,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: "./.output/public"
+          path: "./dist/client"
 
       - name: Deploy to GitHub Pages
         id: deployment
