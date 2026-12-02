@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { Menu, X, Globe } from "lucide-react";
 import { useI18n, type Lang } from "@/lib/i18n";
 import logoWhite from "@/assets/logo-white.png";
+import { ChristmasTicker } from "./ChristmasTicker";
 
 interface HeaderProps {
   onOpenPricing: () => void;
@@ -45,6 +46,9 @@ export function Header({ onOpenPricing }: HeaderProps) {
             : "bg-transparent"
         }`}
       >
+        {/* Kontinuierlich laufender Weihnachts-Ticker */}
+        <ChristmasTicker />
+
         <div className="container-pad flex items-center justify-between h-24 lg:h-20">
           <Link to="/" className="flex items-center gap-2">
             <img
