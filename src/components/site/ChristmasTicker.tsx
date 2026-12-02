@@ -39,7 +39,7 @@ export function ChristmasTicker() {
         .animate-ticker {
           display: inline-flex;
           width: max-content;
-          animation: ticker-scroll 32s linear infinite;
+          animation: ticker-scroll 60s linear infinite;
         }
         .ticker-wrapper:hover .animate-ticker {
           animation-play-state: paused;
