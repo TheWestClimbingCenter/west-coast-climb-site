@@ -48,8 +48,7 @@ export function Header({ onOpenPricing }: HeaderProps) {
       >
         {/* Kontinuierlich laufender Weihnachts-Ticker */}
         <ChristmasTicker />
-
-        <div className="container-pad flex items-center justify-between h-24 lg:h-20">
+ <div className="container-pad flex items-center justify-between h-24 lg:h-20 mt-3 sm:mt-4">
           <Link to="/" className="flex items-center gap-2">
             <img
               src={logoWhite}
