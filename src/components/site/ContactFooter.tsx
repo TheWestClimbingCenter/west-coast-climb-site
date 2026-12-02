@@ -91,14 +91,36 @@ export function ContactFooter() {
 
           </div>
 
-          <div className="rounded-2xl overflow-hidden border border-white/10 min-h-[360px] lg:min-h-full">
+          <div className="relative isolate min-h-[360px] overflow-hidden rounded-2xl border border-primary/15 bg-navy lg:min-h-full">
             <iframe
               title="The West Climbing Center map"
               src="https://www.google.com/maps?q=Rua+da+Alfandega+Peniche+Portugal&output=embed"
-              className="w-full h-full min-h-[360px]"
+              className="h-full min-h-[360px] w-full"
+              style={{
+                filter: "grayscale(1) invert(0.85) sepia(0.18) saturate(0.6) hue-rotate(165deg) brightness(0.75) contrast(1.1)",
+              }}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
             />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0"
+              style={{
+                backgroundImage: [
+                  "linear-gradient(to right, color-mix(in oklab, var(--primary) 4%, transparent) 1px, transparent 1px)",
+                  "linear-gradient(to bottom, color-mix(in oklab, var(--primary) 4%, transparent) 1px, transparent 1px)",
+                ].join(", "),
+                backgroundSize: "64px 64px",
+              }}
+            />
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy/15 via-transparent to-navy/5" />
+            <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
+              <span className="absolute inset-0 rounded-full bg-primary/20 motion-safe:animate-ping" />
+              <span className="absolute -inset-3 rounded-full border border-primary/20" />
+              <span className="relative flex h-11 w-11 items-center justify-center rounded-full border border-primary/40 bg-navy/90 text-primary shadow-glow backdrop-blur-sm">
+                <MapPin className="h-5 w-5" strokeWidth={2.25} />
+              </span>
+            </div>
           </div>
         </div>
       </div>
