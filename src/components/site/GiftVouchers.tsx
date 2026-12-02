@@ -1,6 +1,6 @@
 import { ArrowRight, Download, MapPin } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
-import voucherImage from "@/assets/the-west-gift-voucher-web.png.asset.json";
+import voucherImage from "@/assets/voucher.png.asset.json";
 
 const whatsappUrl = `https://wa.me/351916871870?text=${encodeURIComponent(
   "Hi! I'd like to enquire about a gift voucher.",
@@ -17,8 +17,8 @@ export function GiftVouchers() {
           <img
             src={voucherImage.url}
             alt={content.imageAlt}
-            width={1774}
-            height={887}
+            width={1086}
+            height={1448}
             loading="lazy"
             className="h-auto w-full rounded-2xl border border-secondary-foreground/10 object-contain shadow-soft"
           />
