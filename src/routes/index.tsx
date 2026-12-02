@@ -3,6 +3,7 @@ import { useState } from "react";
 import { I18nProvider } from "@/lib/i18n";
 import { Header } from "@/components/site/Header";
 import { Hero } from "@/components/site/Hero";
+import { GiftVouchers } from "@/components/site/GiftVouchers";
 import { Services } from "@/components/site/Services";
 import { PricingCta } from "@/components/site/PricingCta";
 
@@ -92,6 +93,7 @@ function Index() {
         <Header onOpenPricing={() => setPricingOpen(true)} />
         <main>
           <Hero onOpenPricing={() => setPricingOpen(true)} />
+          <GiftVouchers />
           <Services />
           <PricingCta onOpenPricing={() => setPricingOpen(true)} />
           
