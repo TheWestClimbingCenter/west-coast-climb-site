@@ -20,7 +20,7 @@ export function GiftVouchers() {
             width={1086}
             height={1448}
             loading="lazy"
-            className="h-auto w-full rounded-2xl border border-secondary-foreground/10 object-contain shadow-soft"
+            className="mx-auto h-auto w-full max-w-md object-contain rounded-2xl border border-secondary-foreground/10 shadow-soft lg:w-1/2 lg:max-w-sm"
           />
         </div>
 
