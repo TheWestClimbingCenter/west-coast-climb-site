@@ -1,8 +1,14 @@
 import { useState } from "react";
 import { useI18n } from "@/lib/i18n";
 import {
-  Mountain, GraduationCap, Trees, Dumbbell, ShoppingBag,
-  PartyPopper, Backpack, Coffee
+  Mountain,
+  GraduationCap,
+  Trees,
+  Dumbbell,
+  ShoppingBag,
+  PartyPopper,
+  Backpack,
+  Coffee,
 } from "lucide-react";
 import classesImg from "@/assets/classes.jpg.asset.json";
 import rental1 from "@/assets/rental_1.jpg.asset.json";
@@ -47,6 +53,7 @@ import bar1 from "@/assets/bar-1.jpg.asset.json";
 import bar2 from "@/assets/bar-2.jpg.asset.json";
 import bar3 from "@/assets/bar-3.jpg.asset.json";
 import { ImmersiveViewer } from "./ImmersiveViewer";
+import { Reveal } from "./Reveal";
 
 export function Services() {
   const { t } = useI18n();
@@ -54,9 +61,33 @@ export function Services() {
 
   const gymGallery = [gym1.url, gym2.url, gym3.url, gym4.url, moon1.url, moon2.url];
   const gearGallery = [gearShop2.url, gearShop3.url, gearShop1.url, gearShop5.url];
-  const outdoorGallery = [outMain.url, outExtra1.url, outExtra2.url, outC.url, out059.url, outC1.url, out1.url, out2b.url, out3.url, out4.url, out5.url, outC2.url, out2.url];
+  const outdoorGallery = [
+    outMain.url,
+    outExtra1.url,
+    outExtra2.url,
+    outC.url,
+    out059.url,
+    outC1.url,
+    out1.url,
+    out2b.url,
+    out3.url,
+    out4.url,
+    out5.url,
+    outC2.url,
+    out2.url,
+  ];
   const rentalGallery = [rental1.url, rental2.url, rental3.url, rental4.url, rental5.url];
-  const indoorGallery = [indoorStart.url, indoor1.url, indoor2.url, indoor3.url, indoor4.url, indoor5.url, indoor3b.url, indoor9.url, indoorMoon.url];
+  const indoorGallery = [
+    indoorStart.url,
+    indoor1.url,
+    indoor2.url,
+    indoor3.url,
+    indoor4.url,
+    indoor5.url,
+    indoor3b.url,
+    indoor9.url,
+    indoorMoon.url,
+  ];
   const barGallery = [bar3.url, bar2.url, bar1.url];
 
   const cards: Array<{
@@ -66,7 +97,13 @@ export function Services() {
     span?: string;
     gallery?: string[];
   }> = [
-    { key: "indoor", icon: Mountain, img: indoorStart.url, gallery: indoorGallery, span: "md:col-span-2 md:row-span-2" },
+    {
+      key: "indoor",
+      icon: Mountain,
+      img: indoorStart.url,
+      gallery: indoorGallery,
+      span: "md:col-span-2 md:row-span-2",
+    },
     { key: "classes", icon: GraduationCap, img: classesImg.url, gallery: [classesImg.url] },
     { key: "outdoor", icon: Trees, img: outMain.url, gallery: outdoorGallery },
     { key: "gym", icon: Dumbbell, img: gym1.url, gallery: gymGallery },
@@ -79,71 +116,78 @@ export function Services() {
   const [viewer, setViewer] = useState<{ images: string[]; alt: string } | null>(null);
 
   return (
-    <section id="services" className="relative py-24 sm:py-32 topo-bg">
+    <section
+      id="services"
+      className="relative bg-navy py-24 text-secondary-foreground sm:py-32 topo-bg-dark"
+    >
       <div className="container-pad">
-        <div className="max-w-2xl mb-14">
-          <span className="text-xs font-bold tracking-[0.25em] text-primary uppercase">
+        <Reveal className="mb-14 max-w-2xl">
+          <span className="text-xs font-bold uppercase tracking-[0.25em] text-primary">
             {t.services.eyebrow}
           </span>
-          <h2 className="mt-3 text-4xl sm:text-5xl text-foreground">{t.services.title}</h2>
-          <p className="mt-4 text-lg text-muted-foreground">{t.services.subtitle}</p>
-        </div>
+          <h2 className="mt-3 text-4xl text-secondary-foreground sm:text-5xl">
+            {t.services.title}
+          </h2>
+          <p className="mt-4 text-lg text-secondary-foreground/65">{t.services.subtitle}</p>
+        </Reveal>
 
-        {/* Level indicator */}
-        <div className="mb-12 rounded-2xl border border-border bg-card p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-8">
-          <p className="text-sm font-semibold text-foreground sm:max-w-[180px] shrink-0">
-            {t.services.levels.caption}
-          </p>
-          <div className="flex-1 w-full min-w-0 grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-3 sm:items-center">
-            {(["beginner", "intermediate", "advanced"] as const).map((lvl, i) => (
-              <div key={lvl} className="min-w-0">
-                <div className="flex items-center justify-between mb-1.5 gap-2">
-                  <span className="text-xs font-bold text-foreground truncate">{t.services.levels[lvl]}</span>
-                  <div className="flex gap-0.5 shrink-0">
-                    {Array.from({ length: 3 }).map((_, j) => (
-                      <Mountain
-                        key={j}
-                        className={`w-3 h-3 ${j <= i ? "text-primary fill-primary" : "text-border"}`}
-                      />
-                    ))}
-                  </div>
+        <Reveal className="mb-14" delay={80}>
+          <div className="rounded-3xl border border-secondary-foreground/10 bg-secondary-foreground/[0.045] p-6 sm:p-8">
+            <p className="text-sm font-semibold text-secondary-foreground/70">
+              {t.services.levels.caption}
+            </p>
+            <div className="relative mt-8 grid gap-5 sm:grid-cols-3 sm:gap-8">
+              <div
+                aria-hidden="true"
+                className="absolute bottom-5 left-5 top-5 w-px bg-secondary-foreground/15 sm:bottom-auto sm:left-[16.666%] sm:right-[16.666%] sm:top-5 sm:h-px sm:w-auto"
+              />
+              {(["beginner", "intermediate", "advanced"] as const).map((level, index) => (
+                <div
+                  key={level}
+                  className="relative z-10 flex items-center gap-4 sm:flex-col sm:gap-3 sm:text-center"
+                >
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-primary/45 bg-navy text-xs font-bold tracking-wider text-primary shadow-[0_0_0_5px_color-mix(in_oklab,var(--navy)_92%,transparent)]">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <span className="text-sm font-semibold text-secondary-foreground sm:text-base">
+                    {t.services.levels[level]}
+                  </span>
                 </div>
-                <div className="h-1.5 rounded-full bg-muted overflow-hidden">
-                  <div
-                    className="h-full bg-gradient-to-r from-primary/60 to-primary rounded-full"
-                    style={{ width: `${(i + 1) * 33.3}%`, animation: `reveal 1.2s ${i * 0.15}s ease-out both` }}
-                  />
-                </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
-        </div>
+        </Reveal>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 md:auto-rows-[220px]">
-          {cards.map(({ key, icon: Icon, img, span, gallery }) => {
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-4 md:auto-rows-[220px]">
+          {cards.map(({ key, icon: Icon, img, span, gallery }, index) => {
             const item = items[key as keyof typeof items];
             const images = gallery ?? [img];
             return (
-              <article
-                key={key}
-                onClick={() => setViewer({ images, alt: item.title })}
-                className={`group relative overflow-hidden rounded-2xl bg-card border border-border shadow-sm hover:shadow-soft transition-all duration-500 cursor-pointer ${span ?? ""}`}
-              >
-                <img
-                  src={img}
-                  alt={item.title}
-                  loading="lazy"
-                  className="absolute inset-0 w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-700"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/60 to-navy/10" />
-                <div className="relative h-full flex flex-col justify-end p-5 text-white min-h-[220px]">
-                  <div className="w-10 h-10 rounded-xl bg-primary/90 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
-                    <Icon className="w-5 h-5 text-primary-foreground" />
+              <Reveal key={key} className={span ?? ""} delay={(index % 4) * 70}>
+                <article
+                  onClick={() => setViewer({ images, alt: item.title })}
+                  className="group relative h-full cursor-pointer overflow-hidden rounded-2xl border border-secondary-foreground/10 bg-navy-light shadow-sm transition-all duration-500 hover:-translate-y-1 hover:border-primary/35 hover:shadow-soft motion-reduce:hover:translate-y-0"
+                >
+                  <img
+                    src={img}
+                    alt={item.title}
+                    loading="lazy"
+                    className="absolute inset-0 h-full w-full object-cover opacity-90 transition-transform duration-700 group-hover:scale-105 motion-reduce:group-hover:scale-100"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/60 to-navy/10" />
+                  <div className="relative flex h-full min-h-[220px] flex-col justify-end p-5 text-secondary-foreground">
+                    <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-primary/90 transition-transform duration-300 group-hover:scale-110 motion-reduce:group-hover:scale-100">
+                      <Icon className="h-5 w-5 text-primary-foreground" />
+                    </div>
+                    <h3 className="font-display text-lg font-extrabold leading-tight">
+                      {item.title}
+                    </h3>
+                    <p className="mt-1.5 text-sm leading-snug text-secondary-foreground/80">
+                      {item.desc}
+                    </p>
                   </div>
-                  <h3 className="text-lg font-display font-extrabold leading-tight">{item.title}</h3>
-                  <p className="mt-1.5 text-sm text-white/80 leading-snug">{item.desc}</p>
-                </div>
-              </article>
+                </article>
+              </Reveal>
             );
           })}
         </div>

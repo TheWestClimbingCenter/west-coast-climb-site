@@ -38,7 +38,11 @@
 
   --shadow-soft: 0 10px 40px -10px color-mix(in oklab, var(--navy) 30%, transparent);
   --shadow-glow: 0 0 60px -10px color-mix(in oklab, var(--primary) 40%, transparent);
-  --gradient-hero: linear-gradient(180deg, color-mix(in oklab, var(--navy) 10%, transparent) 0%, var(--navy) 100%);
+  --gradient-hero: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--navy) 10%, transparent) 0%,
+    var(--navy) 100%
+  );
   --gradient-accent: linear-gradient(135deg, var(--primary) 0%, oklch(0.78 0.22 135) 100%);
 }
 
@@ -116,7 +120,10 @@
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
   }
-  h1, h2, h3, h4 {
+  h1,
+  h2,
+  h3,
+  h4 {
     font-family: var(--font-display);
     letter-spacing: -0.02em;
     font-weight: 800;
@@ -132,15 +139,79 @@
     transform: translateY(24px);
     animation: reveal 0.9s ease-out forwards;
   }
-  .reveal-delay-1 { animation-delay: 0.1s; }
-  .reveal-delay-2 { animation-delay: 0.2s; }
-  .reveal-delay-3 { animation-delay: 0.3s; }
+  .reveal-delay-1 {
+    animation-delay: 0.1s;
+  }
+  .reveal-delay-2 {
+    animation-delay: 0.2s;
+  }
+  .reveal-delay-3 {
+    animation-delay: 0.3s;
+  }
   @keyframes reveal {
-    to { opacity: 1; transform: translateY(0); }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
   .topo-bg {
     background-image:
-      radial-gradient(circle at 20% 20%, color-mix(in oklab, var(--primary) 12%, transparent) 0, transparent 40%),
-      radial-gradient(circle at 80% 60%, color-mix(in oklab, var(--navy) 14%, transparent) 0, transparent 45%);
+      radial-gradient(
+        circle at 20% 20%,
+        color-mix(in oklab, var(--primary) 12%, transparent) 0,
+        transparent 40%
+      ),
+      radial-gradient(
+        circle at 80% 60%,
+        color-mix(in oklab, var(--navy) 14%, transparent) 0,
+        transparent 45%
+      );
+  }
+}
+
+@utility topo-bg-dark {
+  background-image:
+    radial-gradient(
+      circle at 15% 12%,
+      color-mix(in oklab, var(--primary) 7%, transparent) 0,
+      transparent 34%
+    ),
+    radial-gradient(
+      circle at 88% 70%,
+      color-mix(in oklab, var(--navy-light) 24%, transparent) 0,
+      transparent 42%
+    );
+}
+
+.hero-image {
+  transform: scale(1.05);
+  animation: hero-settle 1.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes hero-settle {
+  from {
+    transform: scale(1.1);
+  }
+  to {
+    transform: scale(1.05);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .scroll-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .reveal,
+  .hero-image {
+    opacity: 1;
+    transform: none;
+    animation: none;
   }
 }

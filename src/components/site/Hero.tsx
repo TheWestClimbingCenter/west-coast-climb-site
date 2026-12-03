@@ -13,7 +13,7 @@ export function Hero({ onOpenPricing }: Props) {
       <img
         src={hero.url}
         alt="Climber on indoor wall at The West Climbing Center"
-        className="absolute inset-0 w-full h-full object-cover scale-105"
+        className="hero-image absolute inset-0 w-full h-full object-cover"
         width={1920}
         height={1080}
       />
