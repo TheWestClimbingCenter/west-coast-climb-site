@@ -6,8 +6,8 @@ export function ChristmasTicker() {
 
   const text =
     lang === "pt"
-      ? "Fechado nos dias 24 e 25 de Dezembro e 31 de Dezembro e 1 de Janeiro. Restantes dias: horário habitual."
-      : "We're closed on December 24 & 25 and December 31 & January 1. All other days: regular opening hours.";
+      ? "Fechado no dia 24 de Dezembro e 31 de Dezembro e 1 de Janeiro. Restantes dias: horário habitual."
+      : "We're closed on December 24 and December 31 & January 1. All other days: regular opening hours.";
 
   const item = (
     <span className="inline-flex items-center gap-2 px-8 whitespace-nowrap text-xs font-semibold tracking-wide">
