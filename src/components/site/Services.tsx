@@ -60,7 +60,7 @@ import { Button } from "@/components/ui/button";
 
 const levels: Array<{ level: "beginner" | "intermediate" | "advanced"; hold: HoldKind }> = [
   { level: "beginner", hold: "jug" },
-  { level: "intermediate", hold: "pocket" },
+  { level: "intermediate", hold: "mono" },
   { level: "advanced", hold: "crimp" },
 ];
 
@@ -156,7 +156,7 @@ export function Services() {
                   key={level}
                   className="hold-level group relative z-10 flex min-w-0 items-center gap-5 sm:flex-col sm:gap-4 sm:text-center"
                 >
-                  <span className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full border border-primary/25 bg-navy text-primary">
+                  <span className={`hold-badge flex h-20 w-20 shrink-0 items-center justify-center rounded-full border border-primary/25 bg-navy text-primary`}>
                     <ClimbingHold kind={hold} />
                   </span>
                   <span className="text-sm font-semibold text-secondary-foreground sm:text-base">

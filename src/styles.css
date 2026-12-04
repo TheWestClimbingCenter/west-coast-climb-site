@@ -185,8 +185,21 @@
 
 @keyframes topo-breathe { from { opacity: .35; } to { opacity: .8; } }
 
-.climbing-hold { width: 64px; height: 64px; transition: transform 650ms cubic-bezier(.22, 1, .36, 1); }
-.pocket-depth { transition: filter 650ms ease; }
+.hold-badge {
+  opacity: 0;
+  transition: border-color 500ms ease, box-shadow 650ms ease;
+}
+.level-route.opacity-100 .hold-badge { animation: hold-arrive 850ms cubic-bezier(.22, 1, .36, 1) both; }
+.level-route.opacity-100 .hold-level:nth-child(2) .hold-badge { animation-delay: 260ms; }
+.level-route.opacity-100 .hold-level:nth-child(3) .hold-badge { animation-delay: 400ms; }
+.level-route.opacity-100 .hold-level:nth-child(4) .hold-badge { animation-delay: 540ms; }
+@keyframes hold-arrive {
+  from { opacity: 0; transform: translateY(14px) scale(.82) rotate(-5deg); }
+  to { opacity: 1; transform: translateY(0) scale(1) rotate(0); }
+}
+.climbing-hold { width: 64px; height: 64px; overflow: visible; transform-origin: center; transition: transform 650ms cubic-bezier(.22, 1, .36, 1); }
+.hold-opening { transform-box: fill-box; transform-origin: center; transition: transform 650ms cubic-bezier(.22, 1, .36, 1), filter 650ms ease; }
+.hold-bolt { transform-box: fill-box; transform-origin: center; transition: transform 650ms cubic-bezier(.22, 1, .36, 1); }
 .hold-route-line { transform-origin: top left; transition: transform 1300ms cubic-bezier(.22, 1, .36, 1) 180ms; }
 .level-route.opacity-0 .hold-route-line { transform: scaleY(0); }
 @media (min-width: 640px) { .level-route.opacity-0 .hold-route-line { transform: scaleX(0); } }
@@ -206,17 +219,26 @@
 @keyframes pin-breathe { 0%, 100% { transform: scale(1); opacity: .5; } 50% { transform: scale(1.6); opacity: 0; } }
 
 @media (hover: hover) and (pointer: fine) {
-  .hold-level:hover .hold-jug { transform: translateY(-3px) rotate(-6deg); }
-  .hold-level:hover .hold-pocket .pocket-depth { filter: drop-shadow(0 0 3px var(--primary)); }
-  .hold-level:hover .hold-crimp { transform: rotate(-8deg) translateY(-2px); }
+  .hold-level:hover .hold-badge {
+    border-color: color-mix(in oklab, var(--primary) 65%, transparent);
+    box-shadow: 0 14px 38px -18px color-mix(in oklab, var(--primary) 70%, transparent);
+  }
+  .hold-level:hover .hold-jug { transform: translateY(-4px) rotate(-6deg); }
+  .hold-level:hover .hold-jug .hold-bolt { transform: rotate(35deg); }
+  .hold-level:hover .hold-mono { transform: translateY(-3px) rotate(4deg); }
+  .hold-level:hover .hold-mono .hold-opening { transform: scale(.88); filter: drop-shadow(0 0 4px var(--primary)); }
+  .hold-level:hover .hold-mono .hold-bolt { transform: rotate(-35deg); }
+  .hold-level:hover .hold-crimp { transform: perspective(100px) rotateX(14deg) rotate(-4deg) translateY(-3px); }
+  .hold-level:hover .hold-crimp .hold-bolt { transform: rotate(35deg); }
   .voucher-perspective:hover .voucher-sheen { animation: voucher-shine 1200ms ease-in-out both; }
   .gallery-grip.is-following, article:focus-within .gallery-grip { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .topo-bg-dark::before, .map-pin-pulse, .voucher-sheen { animation: none !important; }
-  .climbing-hold, .pocket-depth, .hold-route-line, .voucher-photo, .gallery-grip, .faq-answer, .map-rope-trace, .map-rope-dashes { transition: none !important; }
-  .climbing-hold, .hold-route-line, .voucher-photo { transform: none !important; }
+  .topo-bg-dark::before, .map-pin-pulse, .voucher-sheen, .hold-badge { animation: none !important; }
+  .hold-badge { opacity: 1; }
+  .climbing-hold, .hold-opening, .hold-bolt, .hold-route-line, .voucher-photo, .gallery-grip, .faq-answer, .map-rope-trace, .map-rope-dashes { transition: none !important; }
+  .climbing-hold, .hold-opening, .hold-bolt, .hold-route-line, .voucher-photo { transform: none !important; }
   .map-rope-trace { stroke-dashoffset: 0; }
   .map-rope-dashes { opacity: .8; }
   .gallery-grip { display: none; }
