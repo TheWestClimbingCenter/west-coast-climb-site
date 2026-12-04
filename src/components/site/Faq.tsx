@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Plus } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 import { Reveal } from "./Reveal";
+import { Button } from "@/components/ui/button";
 
 export function Faq() {
   const { t } = useI18n();
@@ -29,21 +30,23 @@ export function Faq() {
                       : "border-secondary-foreground/10 bg-secondary-foreground/[0.035] hover:border-secondary-foreground/20"
                   }`}
                 >
-                  <button
+                  <Button
+                    variant="ghost"
                     onClick={() => setOpen(isOpen ? null : i)}
                     aria-expanded={isOpen}
                     aria-controls={answerId}
-                    className="flex w-full items-center justify-between gap-4 rounded-xl p-5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    className="flex h-auto w-full items-center justify-between gap-4 whitespace-normal rounded-xl p-5 text-left hover:bg-secondary-foreground/5 hover:text-secondary-foreground focus-visible:ring-2"
                   >
                     <span className="font-semibold text-secondary-foreground">{item.q}</span>
                     <Plus
                       aria-hidden="true"
-                      className={`h-5 w-5 flex-shrink-0 text-primary transition-transform duration-300 ${isOpen ? "rotate-45" : ""}`}
+                      className={`h-5 w-5 flex-shrink-0 text-primary transition-transform duration-500 motion-reduce:transition-none ${isOpen ? "rotate-45" : ""}`}
                     />
-                  </button>
+                  </Button>
                   <div
                     id={answerId}
-                    className={`grid transition-all duration-300 ${isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}
+                    aria-hidden={!isOpen}
+                    className={`faq-answer grid ${isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}
                   >
                     <div className="overflow-hidden">
                       <p className="px-5 pb-5 leading-relaxed text-secondary-foreground/65">

@@ -2,6 +2,7 @@ import { ArrowRight, Download, MapPin } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 import voucherImage from "@/assets/voucher.png.asset.json";
 import { Reveal } from "./Reveal";
+import { Button } from "@/components/ui/button";
 
 const whatsappUrl = `https://wa.me/351916871870?text=${encodeURIComponent(
   "Hi! I'd like to enquire about a gift voucher.",
@@ -15,14 +16,33 @@ export function GiftVouchers() {
     <section id="gift-vouchers" className="bg-navy py-20 text-secondary-foreground sm:py-28">
       <div className="container-pad grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
         <Reveal className="min-w-0">
-          <img
+          <div
+            className="voucher-perspective mx-auto w-full max-w-md lg:w-[60%] lg:max-w-sm"
+            onPointerMove={(event) => {
+              if (event.pointerType !== "mouse" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+              const rect = event.currentTarget.getBoundingClientRect();
+              const x = (event.clientX - rect.left) / rect.width;
+              const y = (event.clientY - rect.top) / rect.height;
+              event.currentTarget.style.setProperty("--tilt-x", `${(0.5 - y) * 5}deg`);
+              event.currentTarget.style.setProperty("--tilt-y", `${(x - 0.5) * 5}deg`);
+            }}
+            onPointerLeave={(event) => {
+              event.currentTarget.style.setProperty("--tilt-x", "0deg");
+              event.currentTarget.style.setProperty("--tilt-y", "0deg");
+            }}
+          >
+            <div className="voucher-photo relative overflow-hidden rounded-2xl border border-secondary-foreground/10 shadow-soft">
+              <img
             src={voucherImage.url}
             alt={content.imageAlt}
             width={1086}
             height={1448}
             loading="lazy"
-            className="mx-auto h-auto w-full max-w-md rounded-2xl border border-secondary-foreground/10 object-contain shadow-soft transition-transform duration-700 hover:-translate-y-1 motion-reduce:hover:translate-y-0 lg:w-[60%] lg:max-w-sm"
-          />
+                className="block h-auto w-full object-contain"
+              />
+              <span className="voucher-sheen pointer-events-none absolute inset-0" aria-hidden="true" />
+            </div>
+          </div>
         </Reveal>
 
         <Reveal className="min-w-0" delay={100}>
@@ -71,11 +91,11 @@ export function GiftVouchers() {
             </div>
           </div>
 
+          <Button asChild className="group mt-8 h-auto w-full rounded-full px-7 py-4 text-center text-sm font-bold shadow-glow hover:brightness-110 sm:w-auto">
           <a
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="group mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-7 py-4 text-center text-sm font-bold text-primary-foreground shadow-glow transition hover:brightness-110 sm:w-auto"
           >
             {content.cta}
             <ArrowRight
@@ -83,6 +103,7 @@ export function GiftVouchers() {
               aria-hidden="true"
             />
           </a>
+          </Button>
         </Reveal>
       </div>
     </section>

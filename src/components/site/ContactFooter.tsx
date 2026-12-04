@@ -6,7 +6,7 @@ import { Reveal } from "./Reveal";
 export function ContactFooter() {
   const { t } = useI18n();
   return (
-    <footer id="contact" className="bg-navy text-white">
+    <footer id="contact" className="bg-navy text-secondary-foreground">
       <div className="container-pad py-20 sm:py-28">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16">
           <Reveal>
@@ -148,11 +148,20 @@ export function ContactFooter() {
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy/15 via-transparent to-navy/5"
               />
+              <svg
+                viewBox="0 0 100 100"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+                className="map-rope pointer-events-none absolute inset-0 h-full w-full text-primary/50"
+              >
+                <path className="map-rope-trace" d="M4 92V8H50V50" pathLength="1" fill="none" stroke="currentColor" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+                <path className="map-rope-dashes" d="M4 92V8H50V50" fill="none" stroke="currentColor" strokeWidth="1.5" strokeDasharray="5 7" vectorEffect="non-scaling-stroke" />
+              </svg>
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
               >
-                <span className="absolute inset-0 rounded-full bg-primary/20 motion-safe:animate-ping" />
+                <span className="map-pin-pulse absolute inset-0 rounded-full bg-primary/20" />
                 <span className="absolute -inset-3 rounded-full border border-primary/20" />
                 <span className="relative flex h-11 w-11 items-center justify-center rounded-full border border-primary/40 bg-navy/90 text-primary shadow-glow backdrop-blur-sm group-hover:scale-110 transition-transform">
                   <MapPin className="h-5 w-5" strokeWidth={2.25} />

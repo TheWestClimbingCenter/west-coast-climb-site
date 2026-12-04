@@ -9,6 +9,7 @@ import {
   PartyPopper,
   Backpack,
   Coffee,
+  ArrowUpRight,
 } from "lucide-react";
 import classesImg from "@/assets/classes.jpg.asset.json";
 import rental1 from "@/assets/rental_1.jpg.asset.json";
@@ -54,6 +55,14 @@ import bar2 from "@/assets/bar-2.jpg.asset.json";
 import bar3 from "@/assets/bar-3.jpg.asset.json";
 import { ImmersiveViewer } from "./ImmersiveViewer";
 import { Reveal } from "./Reveal";
+import { ClimbingHold, type HoldKind } from "./ClimbingHold";
+import { Button } from "@/components/ui/button";
+
+const levels: Array<{ level: "beginner" | "intermediate" | "advanced"; hold: HoldKind }> = [
+  { level: "beginner", hold: "jug" },
+  { level: "intermediate", hold: "pocket" },
+  { level: "advanced", hold: "crimp" },
+];
 
 export function Services() {
   const { t } = useI18n();
@@ -114,6 +123,7 @@ export function Services() {
   ];
 
   const [viewer, setViewer] = useState<{ images: string[]; alt: string } | null>(null);
+  const [badge, setBadge] = useState<{ key: string; x: number; y: number } | null>(null);
 
   return (
     <section
@@ -131,23 +141,23 @@ export function Services() {
           <p className="mt-4 text-lg text-secondary-foreground/65">{t.services.subtitle}</p>
         </Reveal>
 
-        <Reveal className="mb-14" delay={80}>
-          <div className="rounded-3xl border border-secondary-foreground/10 bg-secondary-foreground/[0.045] p-6 sm:p-8">
+        <Reveal className="level-route mb-14" delay={80}>
+          <div className="border-y border-secondary-foreground/10 py-6 sm:py-8">
             <p className="text-sm font-semibold text-secondary-foreground/70">
               {t.services.levels.caption}
             </p>
-            <div className="relative mt-8 grid gap-5 sm:grid-cols-3 sm:gap-8">
+            <div className="relative mt-8 grid gap-7 sm:grid-cols-3 sm:gap-8">
               <div
                 aria-hidden="true"
-                className="absolute bottom-5 left-5 top-5 w-px bg-secondary-foreground/15 sm:bottom-auto sm:left-[16.666%] sm:right-[16.666%] sm:top-5 sm:h-px sm:w-auto"
+                className="hold-route-line absolute bottom-10 left-10 top-10 w-px bg-primary/25 sm:bottom-auto sm:left-[16.666%] sm:right-[16.666%] sm:top-10 sm:h-px sm:w-auto"
               />
-              {(["beginner", "intermediate", "advanced"] as const).map((level, index) => (
+              {levels.map(({ level, hold }) => (
                 <div
                   key={level}
-                  className="relative z-10 flex items-center gap-4 sm:flex-col sm:gap-3 sm:text-center"
+                  className="hold-level group relative z-10 flex min-w-0 items-center gap-5 sm:flex-col sm:gap-4 sm:text-center"
                 >
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-primary/45 bg-navy text-xs font-bold tracking-wider text-primary shadow-[0_0_0_5px_color-mix(in_oklab,var(--navy)_92%,transparent)]">
-                    {String(index + 1).padStart(2, "0")}
+                  <span className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full border border-primary/25 bg-navy text-primary">
+                    <ClimbingHold kind={hold} />
                   </span>
                   <span className="text-sm font-semibold text-secondary-foreground sm:text-base">
                     {t.services.levels[level]}
@@ -165,7 +175,12 @@ export function Services() {
             return (
               <Reveal key={key} className={span ?? ""} delay={(index % 4) * 70}>
                 <article
-                  onClick={() => setViewer({ images, alt: item.title })}
+                  onPointerMove={(event) => {
+                    if (event.pointerType !== "mouse") return;
+                    const rect = event.currentTarget.getBoundingClientRect();
+                    setBadge({ key, x: Math.max(26, Math.min(rect.width - 26, event.clientX - rect.left)), y: Math.max(26, Math.min(rect.height - 26, event.clientY - rect.top)) });
+                  }}
+                  onPointerLeave={() => setBadge(null)}
                   className="group relative h-full cursor-pointer overflow-hidden rounded-2xl border border-secondary-foreground/10 bg-navy-light shadow-sm transition-all duration-500 hover:-translate-y-1 hover:border-primary/35 hover:shadow-soft motion-reduce:hover:translate-y-0"
                 >
                   <img
@@ -186,6 +201,19 @@ export function Services() {
                       {item.desc}
                     </p>
                   </div>
+                  <Button
+                    variant="ghost"
+                    aria-label={item.title}
+                    onClick={() => setViewer({ images, alt: item.title })}
+                    className="absolute inset-0 z-10 h-full w-full rounded-2xl p-0 hover:bg-transparent focus-visible:ring-inset focus-visible:ring-2"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className={`gallery-grip pointer-events-none absolute z-20 flex h-11 w-11 items-center justify-center rounded-full border border-primary/40 bg-navy/90 text-primary backdrop-blur-sm ${badge?.key === key ? "is-following" : ""}`}
+                    style={badge?.key === key ? { left: badge.x, top: badge.y } : undefined}
+                  >
+                    <ArrowUpRight className="h-5 w-5" />
+                  </span>
                 </article>
               </Reveal>
             );

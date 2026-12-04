@@ -125,7 +125,7 @@
   h3,
   h4 {
     font-family: var(--font-display);
-    letter-spacing: -0.02em;
+    letter-spacing: 0;
     font-weight: 800;
   }
 }
@@ -170,17 +170,56 @@
 }
 
 @utility topo-bg-dark {
-  background-image:
-    radial-gradient(
-      circle at 15% 12%,
-      color-mix(in oklab, var(--primary) 7%, transparent) 0,
-      transparent 34%
-    ),
-    radial-gradient(
-      circle at 88% 70%,
-      color-mix(in oklab, var(--navy-light) 24%, transparent) 0,
-      transparent 42%
-    );
+  isolation: isolate;
+}
+
+.topo-bg-dark::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: repeating-radial-gradient(ellipse at 15% 35%, transparent 0 38px, color-mix(in oklab, var(--primary) 9%, transparent) 39px 40px, transparent 41px 68px);
+  animation: topo-breathe 16s ease-in-out infinite alternate;
+}
+
+@keyframes topo-breathe { from { opacity: .35; } to { opacity: .8; } }
+
+.climbing-hold { width: 64px; height: 64px; transition: transform 650ms cubic-bezier(.22, 1, .36, 1); }
+.pocket-depth { transition: filter 650ms ease; }
+.hold-route-line { transform-origin: top left; transition: transform 1300ms cubic-bezier(.22, 1, .36, 1) 180ms; }
+.level-route.opacity-0 .hold-route-line { transform: scaleY(0); }
+@media (min-width: 640px) { .level-route.opacity-0 .hold-route-line { transform: scaleX(0); } }
+
+.voucher-perspective { perspective: 1000px; }
+.voucher-photo { transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)); transition: transform 650ms cubic-bezier(.22, 1, .36, 1); }
+.voucher-sheen { background: linear-gradient(110deg, transparent 35%, color-mix(in oklab, var(--secondary-foreground) 18%, transparent) 50%, transparent 65%); transform: translateX(-120%); }
+@keyframes voucher-shine { to { transform: translateX(120%); } }
+
+.gallery-grip { left: calc(100% - 36px); top: 36px; transform: translate(-50%, -50%) scale(.85); opacity: 0; transition: opacity 250ms ease, transform 350ms ease; }
+.faq-answer { transition: grid-template-rows 500ms cubic-bezier(.22, 1, .36, 1), opacity 400ms ease; }
+.map-rope-trace { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1800ms ease 300ms; }
+.scroll-reveal.opacity-100 .map-rope-trace { stroke-dashoffset: 0; }
+.map-rope-dashes { opacity: 0; transition: opacity 500ms ease 1500ms; }
+.scroll-reveal.opacity-100 .map-rope-dashes { opacity: .8; }
+.map-pin-pulse { animation: pin-breathe 4s ease-in-out infinite; }
+@keyframes pin-breathe { 0%, 100% { transform: scale(1); opacity: .5; } 50% { transform: scale(1.6); opacity: 0; } }
+
+@media (hover: hover) and (pointer: fine) {
+  .hold-level:hover .hold-jug { transform: translateY(-3px) rotate(-6deg); }
+  .hold-level:hover .hold-pocket .pocket-depth { filter: drop-shadow(0 0 3px var(--primary)); }
+  .hold-level:hover .hold-crimp { transform: rotate(-8deg) translateY(-2px); }
+  .voucher-perspective:hover .voucher-sheen { animation: voucher-shine 1200ms ease-in-out both; }
+  .gallery-grip.is-following, article:focus-within .gallery-grip { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .topo-bg-dark::before, .map-pin-pulse, .voucher-sheen { animation: none !important; }
+  .climbing-hold, .pocket-depth, .hold-route-line, .voucher-photo, .gallery-grip, .faq-answer, .map-rope-trace, .map-rope-dashes { transition: none !important; }
+  .climbing-hold, .hold-route-line, .voucher-photo { transform: none !important; }
+  .map-rope-trace { stroke-dashoffset: 0; }
+  .map-rope-dashes { opacity: .8; }
+  .gallery-grip { display: none; }
 }
 
 .hero-image {
