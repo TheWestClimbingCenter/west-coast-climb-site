@@ -50,7 +50,7 @@ export function ClimbingHold({ kind }: { kind: HoldKind }) {
       {kind === "crimp" && (
         <>
           <path
-            d="M12 30L22 24L63 26L69 33L61 55C59 60 54 63 48 63L26 59C19 58 15 53 14 46L12 30Z"
+            d="M8 24C15 20 57 20 69 24C74 25 74 29 71 35L62 52C60 56 57 58 52 59L35 64C29 66 25 62 22 57L18 49C15 43 10 39 6 35C3 31 2 26 8 24Z"
             fill="currentColor"
             fillOpacity=".2"
             stroke="currentColor"
@@ -58,17 +58,18 @@ export function ClimbingHold({ kind }: { kind: HoldKind }) {
             strokeLinejoin="round"
           />
           <path
-            d="M12 30L22 24L63 26L69 33L22 37L12 30Z"
+            d="M8 24C15 20 57 20 69 24C73 25 74 28 72 31C58 29 29 28 8 31C5 29 4 26 8 24Z"
             fill="currentColor"
             fillOpacity=".55"
             stroke="currentColor"
-            strokeWidth="2"
+            strokeWidth="1.5"
             strokeLinejoin="round"
           />
-          <path d="M22 37L26 59" stroke="currentColor" strokeOpacity=".4" strokeWidth="2" />
+          <path d="M14 34C28 32 52 32 65 34" stroke="currentColor" strokeOpacity=".4" strokeWidth="1.5" strokeLinecap="round" />
           <g className="hold-bolt">
-            <circle cx="44" cy="47" r="4" fill="var(--navy)" stroke="currentColor" strokeWidth="1.5" />
-            <path d="M42 47H46" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
+            <circle cx="43" cy="44" r="6" fill="var(--navy)" stroke="currentColor" strokeWidth="1.5" />
+            <circle cx="43" cy="44" r="3.5" stroke="currentColor" strokeWidth="1.2" />
+            <path d="M43 42L44.7 43V45L43 46L41.3 45V43Z" stroke="currentColor" strokeWidth="1" strokeLinejoin="round" />
           </g>
         </>
       )}
