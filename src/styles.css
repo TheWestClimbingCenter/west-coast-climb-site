@@ -211,10 +211,6 @@
 
 .gallery-grip { left: calc(100% - 36px); top: 36px; transform: translate(-50%, -50%) scale(.85); opacity: 0; transition: opacity 250ms ease, transform 350ms ease; }
 .faq-answer { transition: grid-template-rows 500ms cubic-bezier(.22, 1, .36, 1), opacity 400ms ease; }
-.map-rope-trace { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1800ms ease 300ms; }
-.scroll-reveal.opacity-100 .map-rope-trace { stroke-dashoffset: 0; }
-.map-rope-dashes { opacity: 0; transition: opacity 500ms ease 1500ms; }
-.scroll-reveal.opacity-100 .map-rope-dashes { opacity: .8; }
 .map-pin-pulse { animation: pin-breathe 4s ease-in-out infinite; }
 @keyframes pin-breathe { 0%, 100% { transform: scale(1); opacity: .5; } 50% { transform: scale(1.6); opacity: 0; } }
 
@@ -237,10 +233,8 @@
 @media (prefers-reduced-motion: reduce) {
   .topo-bg-dark::before, .map-pin-pulse, .voucher-sheen, .hold-badge { animation: none !important; }
   .hold-badge { opacity: 1; }
-  .climbing-hold, .hold-opening, .hold-bolt, .hold-route-line, .voucher-photo, .gallery-grip, .faq-answer, .map-rope-trace, .map-rope-dashes { transition: none !important; }
+  .climbing-hold, .hold-opening, .hold-bolt, .hold-route-line, .voucher-photo, .gallery-grip, .faq-answer { transition: none !important; }
   .climbing-hold, .hold-opening, .hold-bolt, .hold-route-line, .voucher-photo { transform: none !important; }
-  .map-rope-trace { stroke-dashoffset: 0; }
-  .map-rope-dashes { opacity: .8; }
   .gallery-grip { display: none; }
 }
 

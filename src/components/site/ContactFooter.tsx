@@ -120,12 +120,12 @@ export function ContactFooter() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Open The West Climbing Center on Google Maps"
-              className="group relative isolate block min-h-[360px] overflow-hidden rounded-2xl border border-primary/15 bg-navy lg:min-h-full cursor-pointer"
+              className="group relative isolate block h-[360px] sm:h-[420px] lg:h-full min-h-[360px] overflow-hidden rounded-2xl border border-primary/15 bg-navy cursor-pointer"
             >
               <iframe
                 title="The West Climbing Center map"
                 src="https://www.google.com/maps?q=39.3637271583804,-9.375506532930842&z=17&output=embed"
-                className="pointer-events-none h-full min-h-[360px] w-full"
+                className="pointer-events-none absolute inset-0 h-full w-full"
                 style={{
                   filter:
                     "grayscale(1) invert(0.85) sepia(0.18) saturate(0.6) hue-rotate(165deg) brightness(0.75) contrast(1.1)",
@@ -148,15 +148,6 @@ export function ContactFooter() {
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy/15 via-transparent to-navy/5"
               />
-              <svg
-                viewBox="0 0 100 100"
-                preserveAspectRatio="none"
-                aria-hidden="true"
-                className="map-rope pointer-events-none absolute inset-0 h-full w-full text-primary/50"
-              >
-                <path className="map-rope-trace" d="M4 92V8H50V50" pathLength="1" fill="none" stroke="currentColor" strokeWidth="1" vectorEffect="non-scaling-stroke" />
-                <path className="map-rope-dashes" d="M4 92V8H50V50" fill="none" stroke="currentColor" strokeWidth="1.5" strokeDasharray="5 7" vectorEffect="non-scaling-stroke" />
-              </svg>
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
