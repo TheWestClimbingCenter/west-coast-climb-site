@@ -6,7 +6,7 @@ export function ClimbingHold({ kind }: { kind: HoldKind }) {
       {kind === "jug" && (
         <>
           <path
-            d="M16 28C14 18 23 14 29 21C35 16 45 16 51 21C57 14 66 18 64 28C69 39 63 55 52 63C43 69 29 65 22 56C15 47 11 36 16 28Z"
+            d="M23 12C18 11 10 18 7 26C2 39 8 48 17 56L29 68C35 74 44 74 51 70C57 67 59 60 64 54C71 47 77 41 75 29C74 22 68 14 62 12C58 10 54 12 53 16C49 19 44 21 38 21C32 21 27 20 25 18L25 14C25 12 24 12 23 12Z"
             fill="currentColor"
             fillOpacity=".2"
             stroke="currentColor"
@@ -14,16 +14,15 @@ export function ClimbingHold({ kind }: { kind: HoldKind }) {
             strokeLinejoin="round"
           />
           <path
-            d="M22 31C29 25 51 25 58 31C55 39 49 44 40 44C31 44 25 39 22 31Z"
-            fill="var(--navy)"
+            d="M18 19C21 17 24 18 28 20C36 23 43 23 51 20C55 18 57 16 61 17"
             stroke="currentColor"
             strokeWidth="2"
             strokeLinejoin="round"
           />
-          <path d="M25 34C32 38 48 38 55 34" stroke="currentColor" strokeOpacity=".45" strokeWidth="2" strokeLinecap="round" />
+          <path d="M12 33C13 41 18 46 25 52M68 28C67 37 59 40 55 46C51 52 49 58 46 62" stroke="currentColor" strokeOpacity=".5" strokeWidth="2" strokeLinecap="round" />
           <g className="hold-bolt">
-            <circle cx="40" cy="54" r="4" fill="var(--navy)" stroke="currentColor" strokeWidth="1.5" />
-            <path d="M38 54H42" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
+            <circle cx="40" cy="52" r="4.5" fill="var(--navy)" stroke="currentColor" strokeWidth="1.5" />
+            <path d="M38 52H42" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
           </g>
         </>
       )}
