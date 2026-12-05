@@ -197,7 +197,7 @@
   from { opacity: 0; transform: translateY(14px) scale(.82) rotate(-5deg); }
   to { opacity: 1; transform: translateY(0) scale(1) rotate(0); }
 }
-.climbing-hold { width: 64px; height: 64px; overflow: visible; transform-origin: center; transition: transform 650ms cubic-bezier(.22, 1, .36, 1); }
+.climbing-hold { width: 48px; height: 48px; overflow: visible; transform-origin: center; transition: transform 650ms cubic-bezier(.22, 1, .36, 1); }
 .hold-opening { transform-box: fill-box; transform-origin: center; transition: transform 650ms cubic-bezier(.22, 1, .36, 1), filter 650ms ease; }
 .hold-bolt { transform-box: fill-box; transform-origin: center; transition: transform 650ms cubic-bezier(.22, 1, .36, 1); }
 .hold-route-line { transform-origin: top left; transition: transform 1300ms cubic-bezier(.22, 1, .36, 1) 180ms; }
