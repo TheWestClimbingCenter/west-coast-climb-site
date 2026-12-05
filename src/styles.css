@@ -169,22 +169,6 @@
   }
 }
 
-@utility topo-bg-dark {
-  isolation: isolate;
-}
-
-.topo-bg-dark::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background-image: repeating-radial-gradient(ellipse at 15% 35%, transparent 0 38px, color-mix(in oklab, var(--primary) 9%, transparent) 39px 40px, transparent 41px 68px);
-  animation: topo-breathe 16s ease-in-out infinite alternate;
-}
-
-@keyframes topo-breathe { from { opacity: .35; } to { opacity: .8; } }
-
 .hold-badge {
   opacity: 0;
   transition: border-color 500ms ease, box-shadow 650ms ease;
@@ -231,7 +215,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .topo-bg-dark::before, .map-pin-pulse, .voucher-sheen, .hold-badge { animation: none !important; }
+  .map-pin-pulse, .voucher-sheen, .hold-badge { animation: none !important; }
   .hold-badge { opacity: 1; }
   .climbing-hold, .hold-opening, .hold-bolt, .hold-route-line, .voucher-photo, .gallery-grip, .faq-answer { transition: none !important; }
   .climbing-hold, .hold-opening, .hold-bolt, .hold-route-line, .voucher-photo { transform: none !important; }

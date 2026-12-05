@@ -128,7 +128,7 @@ export function Services() {
   return (
     <section
       id="services"
-      className="relative bg-navy py-24 text-secondary-foreground sm:py-32 topo-bg-dark"
+      className="relative bg-navy py-24 text-secondary-foreground sm:py-32"
     >
       <div className="container-pad">
         <Reveal className="mb-14 max-w-2xl">
