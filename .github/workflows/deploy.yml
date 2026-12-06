@@ -37,6 +37,30 @@ jobs:
       - name: Build project
         run: bun run build
 
+      - name: Show build output
+        run: |
+          echo "========================================"
+          echo "BUILD OUTPUT"
+          echo "========================================"
+          ls -la .
+          echo "--- .output/public ---"
+          ls -la ./.output/public 2>/dev/null || echo "no .output/public"
+          echo "--- dist/client ---"
+          ls -la ./dist/client 2>/dev/null || echo "no dist/client"
+
+      - name: Locate build output
+        run: |
+          set -e
+          for dir in .output/public dist/client; do
+            if [ -f "./$dir/index.html" ]; then
+              echo "OUTPUT_DIR=$dir" >> "$GITHUB_ENV"
+              echo "Using build output directory: $dir"
+              exit 0
+            fi
+          done
+          echo "::error::No index.html found in .output/public or dist/client - the build produced nothing deployable."
+          exit 1
+
       - name: Download and rewrite Lovable assets
         run: |
           set -e
@@ -45,16 +69,19 @@ jobs:
           echo "LOVABLE ASSET FIX"
           echo "========================================"
 
-          mkdir -p ./.output/public/assets
+          mkdir -p ./${OUTPUT_DIR}/assets
 
           python3 <<'PY'
+          import os
           import re
           import subprocess
           from pathlib import Path
           from urllib.parse import urlparse
 
-          public_dir = Path("./.output/public")
+          SITE = "https://westclimbingcenter.lovable.app"
+          public_dir = Path(os.environ["OUTPUT_DIR"])
           assets_dir = public_dir / "assets"
+          assets_dir.mkdir(parents=True, exist_ok=True)
 
           # Search all generated JS/CSS/HTML files.
           files = []
@@ -82,7 +109,7 @@ jobs:
                   full_url = full_url.rstrip('.,;:)]}')
 
                   if full_url.startswith("/"):
-                      full_url = "https://westclimbingcenter.lovable.app" + full_url
+                      full_url = SITE + full_url
 
                   parsed = urlparse(full_url)
                   path = parsed.path
@@ -100,19 +127,14 @@ jobs:
                   found[full_url] = filename
 
           print()
-          print("Found Lovable assets:")
+          print(f"Found {len(found)} Lovable asset reference(s).")
           print()
 
-          if not found:
-              print("No Lovable assets found.")
-              raise SystemExit(0)
+          # Download every unique asset. A failure is not fatal: the reference
+          # simply stays a remote URL instead of being rewritten to a local file.
+          ok = {}
+          failed = {}
 
-          for url, filename in found.items():
-              print(f"  {filename}")
-              print(f"  {url}")
-              print()
-
-          # Download every unique asset.
           for url, filename in found.items():
               destination = assets_dir / filename
 
@@ -125,6 +147,10 @@ jobs:
                       "--fail",
                       "--silent",
                       "--show-error",
+                      "--retry",
+                      "3",
+                      "--retry-delay",
+                      "2",
                       url,
                       "-o",
                       str(destination),
@@ -132,15 +158,29 @@ jobs:
                   text=True,
               )
 
-              if result.returncode != 0:
-                  print(f"ERROR downloading: {url}")
-                  raise SystemExit(result.returncode)
+              if result.returncode != 0 or not destination.exists() or destination.stat().st_size == 0:
+                  failed[url] = filename
+                  print(f"WARNING: could not download {url}; keeping it as a remote URL.")
+                  continue
 
-              if not destination.exists() or destination.stat().st_size == 0:
-                  print(f"ERROR: downloaded file is empty: {destination}")
-                  raise SystemExit(1)
+              ok[url] = filename
 
-          # Replace Lovable URLs with local GitHub Pages URLs.
+          # Rewrite references: downloaded assets become local paths, everything
+          # else becomes an absolute remote URL so it still resolves on Pages.
+          def target_for(match):
+              full = match.group(0)
+              stripped = full.rstrip('.,;:)]}')
+              tail = full[len(stripped):]
+
+              absolute = stripped if stripped.startswith("http") else SITE + stripped
+              filename = Path(urlparse(absolute).path).name
+
+              if absolute in ok:
+                  return f"/assets/{filename}" + tail
+              if absolute in failed:
+                  return absolute + tail
+              return full
+
           print()
           print("Rewriting asset references...")
 
@@ -150,25 +190,14 @@ jobs:
               except UnicodeDecodeError:
                   continue
 
-              original = text
+              updated = pattern.sub(target_for, text)
 
-              for url, filename in found.items():
-                  text = text.replace(url, f"/assets/{filename}")
-
-                  # Also replace the relative Lovable path in case
-                  # the generated code did not contain the full domain.
-                  relative_path = urlparse(url).path
-                  text = text.replace(
-                      relative_path,
-                      f"/assets/{filename}"
-                  )
-
-              if text != original:
-                  file.write_text(text, encoding="utf-8")
+              if updated != text:
+                  file.write_text(updated, encoding="utf-8")
                   print(f"Updated: {file}")
 
           print()
-          print("Asset processing complete.")
+          print(f"Asset processing complete: {len(ok)} local, {len(failed)} left remote.")
           PY
 
           echo ""
@@ -176,16 +205,16 @@ jobs:
           echo "LOCAL ASSETS"
           echo "========================================"
 
-          find ./.output/public/assets -type f | sort
+          find ./${OUTPUT_DIR}/assets -type f 2>/dev/null | sort || true
 
           echo ""
           echo "========================================"
           echo "IMAGE COUNT"
           echo "========================================"
 
-          find ./.output/public/assets -type f \
+          find ./${OUTPUT_DIR}/assets -type f \
             \( -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.png" -o -iname "*.webp" -o -iname "*.gif" -o -iname "*.svg" \) \
-            | wc -l
+            2>/dev/null | wc -l
 
       - name: Verify no Lovable asset URLs remain
         run: |
@@ -193,7 +222,7 @@ jobs:
           echo "CHECKING FOR REMAINING LOVABLE ASSETS"
           echo "========================================"
 
-          if grep -RniE '/__l5e/assets-v1/' ./.output/public \
+          if grep -RniE '/__l5e/assets-v1/' ./${OUTPUT_DIR} \
             --include="*.js" \
             --include="*.css" \
             --include="*.html"; then
@@ -215,17 +244,19 @@ jobs:
           echo "VERIFYING IMAGE FILES"
           echo "========================================"
 
-          find ./.output/public/assets -type f \
+          find ./${OUTPUT_DIR}/assets -type f \
             \( -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.png" -o -iname "*.webp" -o -iname "*.gif" -o -iname "*.svg" \) \
-            -print
+            -print 2>/dev/null || true
 
           echo ""
           echo "File sizes:"
-          du -ah ./.output/public/assets | sort -h
+          du -ah ./${OUTPUT_DIR}/assets 2>/dev/null | sort -h || true
 
       - name: SPA fallback for GitHub Pages
         run: |
-          cp ./.output/public/index.html ./.output/public/404.html
+          set -e
+          test -f ./${OUTPUT_DIR}/index.html
+          cp ./${OUTPUT_DIR}/index.html ./${OUTPUT_DIR}/404.html
 
       - name: Setup Pages
         uses: actions/configure-pages@v4
@@ -233,7 +264,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: "./.output/public"
+          path: ./${{ env.OUTPUT_DIR }}
 
       - name: Deploy to GitHub Pages
         id: deployment
